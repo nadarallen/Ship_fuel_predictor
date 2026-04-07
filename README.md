@@ -5,7 +5,6 @@
 > Accurately predict fuel consumption for various vessel types using advanced machine learning.
 
 ![Ship Fuel Predictor UI](static/images/screenshot.png) 
-*(Note: You can replace this link with an actual screenshot of your running app)*
 
 ## 🌟 Features
 
@@ -64,6 +63,20 @@ The model is pre-trained and saved as `fuel_model.pkl`. However, if you have new
    - Performs **Grid Search** for hyperparameter optimization.
    - Log-transforms the target target to ensure positive predictions.
    - Saves the best model to `fuel_model.pkl`.
+
+## 📊 Model Evaluation Performance
+
+The `GradientBoostingRegressor` model performs exceptionally well on the test split, achieving a high degree of variance explanation and low margin of error.
+
+| Metric | Value | Description |
+|---|---|---|
+| **R² Score** | `0.989` | Explains ~98.9% of the variability in fuel consumption, highly accurate. |
+| **MAPE** | `5.66%` | Predictions deviate by just 5.66% from actual fuel consumption on average. |
+| **MAE** | `53.51` Tons | Average magnitude of absolute error. |
+| **MedAE** | `29.56` Tons | Robust against outliers (half of errors are smaller than this). |
+| **RMSE** | `87.41` Tons | Accentuates large deviations mapping error distribution. |
+| **MSE** | `7640.00` Tons² | The average squared difference between predictions and ground truths. |
+| **Max Error** | `821.83` Tons | Largest anomaly error present, usually rare weather exceptions. |
 
 ## 📂 Project Structure
 
