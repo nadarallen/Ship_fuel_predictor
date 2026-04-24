@@ -68,6 +68,46 @@ else:
     print(f"Loading existing augmented data: {augmented_csv}")
     df = pd.read_csv(augmented_csv)
 
+# ---------------------------------------------------------------------------
+# Data Cleaning
+# ---------------------------------------------------------------------------
+rows_before = len(df)
+
+# 1. Drop exact duplicate rows
+df.drop_duplicates(inplace=True)
+
+# 2. Drop rows with any missing values
+df.dropna(inplace=True)
+
+# 3. Remove physically impossible rows
+df = df[df["fuel_consumption_tons"] > 0]
+df = df[df["distance_nm"] > 0]
+df = df[df["avg_speed_knots"] > 0]
+df = df[df["engine_power_kw"] > 0]
+
+# 4. Clip numeric features to realistic maritime domain bounds
+#    (same bounds enforced at inference time in app.py)
+FEATURE_BOUNDS = {
+    'engine_power_kw':   (1_000,  80_000),
+    'sfoc':              (140,    220),
+    'cargo_load_pct':    (0,      100),
+    'avg_speed_knots':   (1,      30),
+    'distance_nm':       (1,      20_000),
+    'wave_height_m':     (0,      15),
+    'wind_speed_mps':    (0,      35),
+    'current_speed_mps': (0,      5),
+}
+for col, (lo, hi) in FEATURE_BOUNDS.items():
+    if col in df.columns:
+        df[col] = df[col].clip(lo, hi)
+
+rows_after = len(df)
+print(f"Data cleaning: {rows_before} → {rows_after} rows "
+      f"({rows_before - rows_after} removed)")
+
+df.reset_index(drop=True, inplace=True)
+# ---------------------------------------------------------------------------
+
 # Separate features and target
 X = df.drop("fuel_consumption_tons", axis=1)
 y = np.log1p(df["fuel_consumption_tons"]) # Log-transform target to prevent negative predictions
