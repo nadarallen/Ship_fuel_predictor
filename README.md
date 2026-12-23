@@ -6,6 +6,10 @@
 
 ![Ship Fuel Predictor UI](static/images/screenshot.png) 
 
+## 👥 Project Context
+
+Built by Allen Nadar with contributions from Gaurav Chaudhary and another teammate.
+
 ## 🌟 Features
 
 - **Multi-Parameter Analysis**: Considers Distance, Speed, Engine Power, SFOC, Weather (Wind, Current, Waves), and Cargo Load.
@@ -30,8 +34,9 @@
 
 ### Installation
 
-1. **Clone the repository** (or unzip the project):
+1. **Clone the repository**:
    ```bash
+   git clone https://github.com/nadarallen/Ship_fuel_predictor.git
    cd Ship_fuel_predictor
    ```
 
@@ -85,6 +90,10 @@ The `GradientBoostingRegressor` model performs exceptionally well on the test sp
 - `static/`: CSS and JavaScript files.
 - `templates/`: HTML templates.
 - `requirements.txt`: Python dependencies.
+
+## 📄 License
+
+Released under the MIT License. See `LICENSE`.
 
 ## 🤝 Contributing
 
