@@ -8,7 +8,7 @@
 
 ## 👥 Project Context
 
-Built by Allen Nadar with contributions from Gaurav Chaudhary and another teammate.
+Built by Allen Nadar with contributions from Gaurav Choithramani and another teammate.
 
 ## 🌟 Features
 
